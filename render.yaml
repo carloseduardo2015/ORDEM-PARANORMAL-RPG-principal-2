@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ordem-paranormal-rpg
+    runtime: node
+    plan: free
+    buildCommand: echo "sem dependências para instalar"
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GM_PASSWORD      # senha do mestre/admin: o Render pergunta ao criar
+        sync: false
+    # Para a campanha NÃO se perder quando o servidor reiniciar: plano pago + disco.
+    # Troque "plan: free" por "plan: starter" e descomente as linhas abaixo.
+    # disk:
+    #   name: dados
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # (e adicione a variável DATA_DIR com valor /var/data)

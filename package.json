@@ -1,0 +1,14 @@
+{
+  "name": "ordem-paranormal-rpg",
+  "version": "9.2.0",
+  "description": "Ordem Paranormal RPG: mesa virtual multijogador",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
