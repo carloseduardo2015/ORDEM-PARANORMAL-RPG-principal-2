@@ -1,0 +1,2 @@
+/* trecho .textLayer do pdf.js (Apache-2.0) */
+.textLayer.selecting ~ & section{pointer-events:none;}

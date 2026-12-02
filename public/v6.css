@@ -1,0 +1,64 @@
+/* v6.0 · imersão: dossiê da Ordem. Carrega por último e só acrescenta; nada de layout é removido. */
+:root{--v6l:rgba(255,70,85,.7);--pv:#e0243a;--san:#8b7cff;--pe:#e0a526;--paper:'Special Elite','Courier New',monospace}
+::selection{background:var(--v5r);color:#050304}
+*{scrollbar-width:thin;scrollbar-color:#5a1118 #0b080c}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:#0b080c}::-webkit-scrollbar-thumb{background:#4a1016;border:2px solid #0b080c}::-webkit-scrollbar-thumb:hover{background:var(--v5r)}
+
+/* ---- cartões: marcas de registro nos cantos, como ficha de arquivo ---- */
+main .card{position:relative}
+main .card::before{content:"";position:absolute;inset:4px;pointer-events:none;opacity:.5;transition:opacity .2s;
+ background:
+  linear-gradient(var(--v6l),var(--v6l)) 0 0/10px 1px no-repeat,linear-gradient(var(--v6l),var(--v6l)) 0 0/1px 10px no-repeat,
+  linear-gradient(var(--v6l),var(--v6l)) 100% 0/10px 1px no-repeat,linear-gradient(var(--v6l),var(--v6l)) 100% 0/1px 10px no-repeat,
+  linear-gradient(var(--v6l),var(--v6l)) 0 100%/10px 1px no-repeat,linear-gradient(var(--v6l),var(--v6l)) 0 100%/1px 10px no-repeat,
+  linear-gradient(var(--v6l),var(--v6l)) 100% 100%/10px 1px no-repeat,linear-gradient(var(--v6l),var(--v6l)) 100% 100%/1px 10px no-repeat}
+main .card:hover::before{opacity:1}
+main .card>b:first-child{font-family:Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---- menu lateral indexado (desktop): 01 02 03… e trilho aceso no item ativo ---- */
+@media(min-width:761px){
+ nav{counter-reset:v6n}.nb{counter-increment:v6n}
+ .nb::before{content:counter(v6n,decimal-leading-zero);min-width:18px;font:700 10px var(--paper);letter-spacing:.05em;color:#7d6a70}
+ .nb:hover{padding-left:16px}
+}
+.nb{transition:padding .18s,background .18s,color .18s}
+.nb.on{box-shadow:inset 3px 0 0 var(--v5r),inset 18px 0 22px -16px rgba(255,70,85,.65)}
+.nb.on::before{color:var(--v5r)}
+
+/* ---- formulários: campo de preencher, foco aceso ---- */
+input,select,textarea,.in{caret-color:var(--v5r);transition:border-color .15s,box-shadow .15s,background .15s}
+.in:focus,input:focus,select:focus,textarea:focus{background:rgba(255,70,85,.06);border-color:var(--v5r)!important;box-shadow:0 1px 0 0 var(--v5r),0 8px 16px -10px rgba(255,70,85,.8)}
+input::placeholder,textarea::placeholder{color:#7f7585;font-family:var(--paper)}
+
+/* ---- ficha: carimbo de arquivo e abas de pasta ---- */
+#md .mb.fcw{position:relative}
+#md .mb.fcw::after{content:"CONFIDENCIAL";position:absolute;right:18px;top:64px;padding:2px 12px;border:3px solid rgba(193,18,31,.2);color:rgba(193,18,31,.2);font:700 clamp(22px,4vw,40px) var(--paper);letter-spacing:.14em;transform:rotate(-9deg);pointer-events:none;z-index:0}
+.fc .ft .on{box-shadow:inset 0 2px 0 var(--v5r)}
+
+/* ---- varredura de arquivo ao trocar de módulo ---- */
+#v6s{position:fixed;left:0;right:0;top:0;height:2px;z-index:17;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,var(--v5r) 30%,#fff 50%,var(--v5r) 70%,transparent);box-shadow:0 0 18px 4px rgba(255,70,85,.55),0 0 60px 14px rgba(193,18,31,.25)}
+
+/* ---- monitor biométrico do agente ativo (barra superior) ---- */
+.v6h{display:flex;align-items:center;gap:10px;margin-left:auto;padding:3px 10px 3px 8px;background:rgba(10,6,9,.72);border:1px solid #3a1519;cursor:pointer;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:border-color .15s,box-shadow .15s}
+.v6h[hidden]{display:none}.v6h:hover{border-color:var(--v5r);box-shadow:0 0 18px -4px rgba(255,70,85,.8)}
+.v6h .ecg{width:46px;height:16px;flex:none;overflow:visible}
+.v6h .ecg polyline{fill:none;stroke:var(--pv);stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:70 40;filter:drop-shadow(0 0 3px var(--pv));animation:v6e calc(60s / var(--bpm,70)) linear infinite}
+.v6h.dead .ecg polyline{stroke-dasharray:none;animation:none;opacity:.7}
+@keyframes v6e{to{stroke-dashoffset:-110}}
+.v6h .g{display:flex;align-items:center;gap:5px;--c:var(--pv)}.v6h .g.san{--c:var(--san)}.v6h .g.pe{--c:var(--pe)}
+.v6h small{font:700 10px Oswald,sans-serif;letter-spacing:.12em;color:#b8aebf}
+.v6h i{display:block;width:54px;height:8px;background:#1d1519;-webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px)}
+.v6h b{display:block;height:100%;width:var(--p,0%);background:var(--c);box-shadow:0 0 10px var(--c);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.v6h em{font:normal 11px var(--paper);color:#e8e2d6;min-width:36px}
+.v6h .g[data-l=warn] em{color:#ffd54a}
+.v6h .g[data-l=crit] em{color:var(--v5r)}.v6h .g[data-l=crit] b{animation:v6b .9s steps(2) infinite}
+@keyframes v6b{50%{opacity:.35}}
+@media(max-width:760px){.v6h{gap:6px;padding:3px 7px}.v6h .ecg,.v6h em{display:none}.v6h i{width:34px}}
+
+/* ---- sanidade e vida baixas: a interface adoece junto com o agente ---- */
+#v5l.hurt::after{box-shadow:inset 0 0 170px 34px rgba(225,20,40,.5);animation:v5p 1.3s infinite}
+html[data-san=warn] .ban h2{animation:v6g 7s steps(1) infinite}
+html[data-san=crit] h2,html[data-san=crit] .ban h2{text-shadow:3px 0 rgba(77,225,255,.5),-3px 0 rgba(255,42,58,.55)}
+html[data-san=crit] h2,html[data-san=crit] .nb.on{animation:v6g 3.2s steps(1) infinite}
+@keyframes v6g{0%,92%,100%{translate:0 0}93%{translate:-3px 1px}95%{translate:3px -1px}97%{translate:-1px 0}}
+@media(prefers-reduced-motion:reduce){.v6h .ecg polyline,.v6h .g[data-l=crit] b,html[data-san] h2,html[data-san] .ban h2,html[data-san] .nb.on{animation:none!important}}

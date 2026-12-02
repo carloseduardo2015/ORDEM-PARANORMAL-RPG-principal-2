@@ -1,0 +1,133 @@
+/* v7.0 · acabamento final. Carrega por último. Correções feitas a partir de capturas reais do app (desktop, tablet e celular). */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--t1:.15s;--t2:.28s;--t3:.45s}
+
+/* ---- luz legível: a lanterna escurecia 74% fora do cursor (e tudo, antes do mouse se mexer) ---- */
+html::after{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),radial-gradient(circle 62vmax at var(--mx) var(--my),transparent 0,rgba(0,0,0,.06) 42%,rgba(0,0,0,.44) 100%)}
+html::before{opacity:var(--v7o,1);transition:opacity .38s ease}
+
+/* ---- celular: a fileira de botões flutuantes (dados, livro, som, canal) não se sobrepõe mais ---- */
+@media(max-width:760px){
+ #lvf{left:76px!important;right:auto!important;top:auto!important;bottom:calc(var(--dock) + 17px + env(safe-area-inset-bottom))!important}
+ #sb{left:128px!important;bottom:calc(var(--dock) + 18px + env(safe-area-inset-bottom))!important;min-height:44px}
+}
+@media(min-width:761px) and (max-width:1000px){.v6h em{display:none}#v5m .pn{width:min(230px,70vw)}}
+
+/* ---- modo leve (automático em aparelhos fracos): menos camadas, mesma identidade ---- */
+html.v7-lite #v5l{animation:none}
+html.v7-lite::after{display:none}
+html.v7-lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.v7-lite div[class^="sx-"],html.v7-lite div[class*=" sx-"]{display:none!important}
+html.v7-lite main .card::before{display:none}
+
+/* ---- efeitos calmos: sem luz tremulante, flashes, glitch nem pulsos ---- */
+html.v7-calm #v5l,html.v7-calm #v5l::after,html.v7-calm #v5l.low::after,html.v7-calm #v5l.hurt::after,html.v7-calm #v5l.scare::after{animation:none!important}
+html.v7-calm #v5x{display:none}
+html.v7-calm h2,html.v7-calm .ban h2,html.v7-calm .nb.on,html.v7-calm .v6h .g b,html.v7-calm .v6h .ecg polyline{animation:none!important}
+html.v7-calm #v6s{display:none}
+
+/* ---- configurações ---- */
+.v7pf{margin-top:14px;padding-top:10px;border-top:1px dashed #3a1519}
+.v7pf label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0;font-size:14px}
+.v7pf input[type=range]{width:46%;accent-color:var(--v5r)}.v7pf input[type=checkbox]{width:20px;height:20px;accent-color:var(--v5r)}
+
+/* ---- entrada na sessão ---- */
+#v7e{position:fixed;inset:0;z-index:98;display:grid;place-items:center;padding:16px;background:rgba(4,3,6,.92);animation:v7f .4s ease-out;transition:opacity .35s}
+#v7e.out{opacity:0;pointer-events:none}
+#v7e .bx{width:min(420px,100%);padding:22px;background:#100c12;border:1px solid #4a0f16;box-shadow:0 0 0 1px #000,0 24px 60px -10px #000,0 0 50px -12px rgba(193,18,31,.7);animation:v7u .5s var(--ease)}
+#v7e h3{margin:0 0 10px;font:700 20px Oswald,sans-serif;letter-spacing:.2em;color:var(--v5r)}
+#v7e p{margin:0 0 14px;line-height:1.55}#v7e label{display:grid;gap:6px;margin-bottom:16px;font-size:13px;color:#bdb5c4}
+#v7e .rw{display:flex;gap:10px;justify-content:flex-end}
+@keyframes v7f{from{opacity:0}}@keyframes v7u{from{opacity:0;transform:translateY(16px) scale(.97)}}
+
+/* ---- tutorial ---- */
+#v7r{position:fixed;z-index:96;pointer-events:none;border:2px solid var(--v5r);box-shadow:0 0 0 9999px rgba(0,0,0,.66),0 0 24px 4px rgba(255,70,85,.6);transition:all var(--t2) var(--ease)}
+#v7q{position:fixed;z-index:97;width:280px;padding:14px;background:#100c12;border:1px solid #4a0f16;box-shadow:0 18px 44px -10px #000;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#v7q p{margin:0 0 4px;width:100%;font-size:14px;line-height:1.5}
+
+/* ---- Central do mestre em abas ---- */
+.v7tb{display:flex;gap:6px;margin-bottom:12px;position:sticky;top:0;z-index:5}
+.v7tb .b{flex:1;min-height:42px}.v7tb .b.on{background:var(--v5r);color:#fff}
+main .card[hidden]{display:none!important}
+
+/* ---- faixa de iniciativa (borda inferior, centro; some no celular) ---- */
+#v7i{position:fixed;z-index:29;left:50%;bottom:var(--hud);transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:calc(100vw - 620px);overflow:hidden;padding:5px 10px;background:rgba(10,6,9,.82);border:1px solid #3a1519;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+#v7i[hidden]{display:none}#v7i small{font:700 10px Oswald,sans-serif;letter-spacing:.14em;color:var(--v5r);white-space:nowrap}
+#v7i .c{padding:2px 8px;font-size:12px;white-space:nowrap;color:#bdb5c4;border:1px solid transparent}
+#v7i .cur{color:#fff;border-color:var(--v5r);background:rgba(193,18,31,.35);box-shadow:0 0 12px -2px rgba(255,70,85,.8)}
+@media(max-width:1000px){#v7i{max-width:calc(100vw - 460px)}}@media(max-width:760px){#v7i{display:none}}
+
+/* ---- dado: o d20 gira em 3D e pousa ---- */
+#dice .dc{perspective:700px}
+#dice .dc svg{animation:v7t .95s var(--ease)}
+@keyframes v7t{0%{transform:rotateX(0) rotateY(0) rotateZ(-30deg) scale(.55);opacity:.4}70%{opacity:1}100%{transform:rotateX(720deg) rotateY(540deg) rotateZ(0) scale(1)}}
+
+/* ---- anexos como fotos de evidência ---- */
+main a[href^="/uploads/"]>img{padding:6px 6px 20px;background:#e8e2d6;rotate:-1.2deg;box-shadow:0 8px 22px -8px #000;transition:rotate var(--t2) var(--ease),transform var(--t2) var(--ease)}
+main a[href^="/uploads/"]:hover>img{rotate:0deg;transform:scale(1.03)}
+
+@media(prefers-reduced-motion:reduce){#dice .dc svg,#v7e,#v7e .bx{animation:none}#v7r{transition:none}}
+
+/* ---- correção (encontrada em captura): caixas com padding não podem estourar a largura da tela ---- */
+#v7e,#v7e *,#v7q,#v7q *{box-sizing:border-box}
+#v7e .bx{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto}
+.v7tb{grid-column:1/-1;align-self:start}.v7tb .b{flex:1 1 0;height:44px;min-height:44px}
+#dice{background:radial-gradient(ellipse at center,rgba(0,0,0,.74) 0,rgba(0,0,0,.42) 36%,transparent 66%)}
+.v7tb .b.on{background:#a80f1c;border-color:var(--v5r)}
+
+/* ============================================================================
+   v8.1 · BLOCO 1 · ATMOSFERA GLOBAL DE DOSSIÊ
+   Granulação de filme, vinheta queimada nas bordas e correção de cor sépia nos fundos.
+   Tudo em camadas baratas (sem mix-blend-mode, sem filter em tela cheia).
+   ============================================================================ */
+
+/* ---- fundos (public/fundo/f*.jpg): mesma imagem, nova revelação: sépia + papel manchado por cima ---- */
+html::before{
+  background-image:
+    linear-gradient(rgba(5,3,6,.30),rgba(5,3,6,.62)),
+    var(--papel,none),
+    linear-gradient(rgba(96,60,28,.36),rgba(96,60,28,.36)),
+    var(--bgi,none)!important;
+  background-size:auto,460px 460px,auto,cover!important;
+  background-position:0 0,0 0,0 0,center!important;
+  background-repeat:no-repeat,repeat,no-repeat,no-repeat!important;
+  background-blend-mode:normal,soft-light,color,normal!important;
+}
+
+/* ---- vinheta queimada: borda escura quente + leve luz do cursor (lanterna) ---- */
+body::before{
+  background:
+    radial-gradient(circle 240px at var(--mx,50%) var(--my,35%),rgba(255,225,190,.055),transparent 70%),
+    radial-gradient(ellipse 125% 98% at 50% 44%,transparent 44%,rgba(18,8,3,.38) 68%,rgba(6,3,2,.84) 100%);
+}
+html::after{background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),radial-gradient(circle 62vmax at var(--mx) var(--my),transparent 0,rgba(0,0,0,.05) 42%,rgba(0,0,0,.38) 100%)}
+
+/* ---- granulação analógica: PNG com transparência deslocado em passos (efeito de película viva) ---- */
+body::after{
+  background:var(--grao) 0 0/180px 180px;
+  opacity:.15;
+  animation:v81g .8s steps(1) infinite;
+}
+@keyframes v81g{
+  0%{background-position:0 0}16%{background-position:-41px 23px}33%{background-position:27px -58px}
+  50%{background-position:-76px -19px}66%{background-position:52px 64px}83%{background-position:-13px 88px}100%{background-position:0 0}
+}
+/* celular, modo leve, calmo e movimento reduzido: grão estático (continua visível, não custa bateria) */
+@media(pointer:coarse),(max-width:760px){body::after{display:block;opacity:.11;animation:none}}
+html.v7-lite body::after,html.v7-calm body::after{animation:none}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+
+
+/* ============================================================================
+   v8.1.1 · BLOCO 1 (revisão) · RISCOS DE PELÍCULA E QUEIMA DE BORDA
+   Fios verticais claros e escuros, fixos e muito discretos (sem animação, sem custo de GPU),
+   mais um bolor quente nos cantos como se a tela fosse um negativo velho.
+   ============================================================================ */
+body::before{
+  background:
+    linear-gradient(90deg,transparent 0 9.2%,rgba(255,236,205,.05) 9.2% 9.32%,transparent 9.32% 31%,rgba(0,0,0,.18) 31% 31.1%,transparent 31.1% 58.4%,rgba(255,236,205,.045) 58.4% 58.5%,transparent 58.5% 83%,rgba(0,0,0,.16) 83% 83.12%,transparent 83.12%),
+    radial-gradient(circle 240px at var(--mx,50%) var(--my,35%),rgba(255,225,190,.055),transparent 70%),
+    radial-gradient(ellipse 125% 98% at 50% 44%,transparent 44%,rgba(18,8,3,.38) 68%,rgba(6,3,2,.84) 100%),
+    radial-gradient(ellipse 36% 30% at 0 0,rgba(88,44,14,.30),transparent 70%),
+    radial-gradient(ellipse 36% 30% at 100% 100%,rgba(88,44,14,.26),transparent 70%);
+}
+html.v7-lite body::before{background:radial-gradient(ellipse 125% 98% at 50% 44%,transparent 44%,rgba(18,8,3,.38) 68%,rgba(6,3,2,.84) 100%)}

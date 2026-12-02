@@ -1,0 +1,9 @@
+/* v2.8 · polimento visual: legibilidade e menos ruído */
+main{background-color:rgba(9,7,11,.9)!important;backdrop-filter:blur(8px)!important}
+nav{background-color:rgba(8,6,10,.95)!important}
+.top{background-color:rgba(8,6,10,.92)!important}
+body::after{opacity:.45}
+#md{background:rgba(4,3,6,.9)!important;backdrop-filter:blur(6px)}
+#md .mb.fcw{background:#121014!important}
+@media(max-height:900px) and (min-width:761px){.nb small{display:none}.nb{padding-top:8px;padding-bottom:8px}}
+nav .lg{flex-wrap:wrap}.lg>span:first-of-type{font-size:13px;letter-spacing:.1em;min-width:0}nav .lg #pr{margin-left:50px}

@@ -1,0 +1,101 @@
+/* v5.0 · acabamento: luz de terror, HUD nas bordas, controles adaptativos e microinterações. Carrega por último. */
+:root{--hud:14px;--v5r:#ff4655;--v5g:#ffd54a}
+body{line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:.06em;text-shadow:0 0 18px rgba(193,18,31,.45),0 2px 0 #000}
+html:root:root:root:not([data-theme=light]) .mu,small{color:#bdb5c4}
+:focus-visible{outline:2px solid var(--v5r)!important;outline-offset:2px;box-shadow:0 0 0 5px rgba(255,70,85,.22)}
+.b:hover{box-shadow:0 0 16px -2px rgba(193,18,31,.75);border-color:var(--v5r)}
+main .card:hover{box-shadow:0 0 0 1px rgba(193,18,31,.55),0 14px 34px -14px rgba(193,18,31,.55)}
+
+/* ---- luz: vinheta com tremulação de lâmpada, lanterna no cursor, pulso quando a vida/sanidade está baixa ---- */
+#v5l,#v5x{position:fixed;inset:0;pointer-events:none}
+#v5l{z-index:15;background:radial-gradient(ellipse 125% 100% at 50% 40%,transparent 48%,rgba(0,0,0,.26) 100%),radial-gradient(circle 440px at var(--mx,50%) var(--my,35%),rgba(255,70,85,.07),transparent 70%);animation:v5f 7s infinite steps(1)}
+#v5l::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 130px 8px rgba(120,6,16,.22);transition:box-shadow .6s}
+#v5l.low::after{box-shadow:inset 0 0 170px 34px rgba(225,20,40,.5);animation:v5p 1.3s infinite}
+@keyframes v5f{0%,100%{opacity:1}41%{opacity:.86}42%{opacity:1}43%{opacity:.78}44%{opacity:1}78%{opacity:.92}79%{opacity:1}}
+@keyframes v5p{50%{opacity:.5}}
+#v5x{z-index:16;opacity:0}
+html.v5-touch #v5l{background:radial-gradient(ellipse 130% 100% at 50% 40%,transparent 52%,rgba(0,0,0,.5) 100%)}
+.v5p{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:90}
+
+/* ---- HUD nas extremidades: avisos no topo direito, controles flutuantes nos cantos de baixo ---- */
+#v5t{position:fixed;z-index:80;top:calc(60px + env(safe-area-inset-top,0px));right:var(--hud);display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:min(360px,calc(100vw - 28px));pointer-events:none}
+.toast{position:relative!important;left:auto!important;bottom:auto!important;background:#150b0f!important;color:#f3eef6!important;border:1px solid #4a0f16;border-left:3px solid var(--v5r);padding:10px 14px!important;font-size:14px;box-shadow:0 8px 26px -8px #000,0 0 20px -6px rgba(193,18,31,.6);animation:v5ti .3s cubic-bezier(.2,.8,.2,1),v5to .35s ease-in 3.85s forwards}
+@keyframes v5ti{from{opacity:0;transform:translateX(26px) skewX(-6deg)}}
+@keyframes v5to{to{opacity:0;transform:translateX(26px);filter:blur(2px)}}
+@media(min-width:761px){
+ main{padding-bottom:96px!important}
+ #sb{position:fixed!important;left:var(--hud)!important;right:auto!important;top:auto!important;bottom:var(--hud)!important;z-index:31}
+ #md:not([hidden]) .mb{animation:v5in .32s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes v5in{from{opacity:0;transform:translateY(18px) scale(.97);filter:brightness(2) blur(2px)}}
+#md:not([hidden]){animation:v5fd .25s ease-out}@keyframes v5fd{from{opacity:0}}
+html.v5-kb #dtf::after{content:"D";position:absolute;right:-5px;top:-5px;padding:1px 5px;font:700 10px Oswald,sans-serif;background:#000;border:1px solid #5a1118;color:var(--v5r)}
+#dtf{transition:box-shadow .2s,transform .12s}#dtf:hover{box-shadow:0 0 26px -2px rgba(255,70,85,.8)}
+
+/* ---- toque: dados no canto esquerdo e chat no direito, longe um do outro e acima da barra inferior ---- */
+@media(max-width:760px){
+ #dtf{left:12px!important;right:auto!important;width:56px;height:56px;bottom:calc(var(--dock) + 12px + env(safe-area-inset-bottom))!important}
+ #sb{position:fixed!important;left:76px!important;right:auto!important;top:auto!important;bottom:calc(var(--dock) + 20px + env(safe-area-inset-bottom))!important;min-height:40px;z-index:31}
+ #dt{left:12px!important;right:12px!important}
+ #v5t{top:calc(56px + env(safe-area-inset-top,0px))}
+}
+@media(pointer:coarse) and (min-width:761px){#dtf{left:var(--hud);right:auto;width:56px;height:56px;bottom:64px}#sb{bottom:var(--hud)}}
+
+/* ---- atalhos (desktop): tecla ? ---- */
+#v5k{position:fixed;z-index:95;left:50%;top:50%;width:min(380px,calc(100vw - 28px));padding:18px 20px;background:#100c12;border:1px solid #4a0f16;box-shadow:0 0 0 1px #000,0 24px 60px -10px #000,0 0 40px -10px rgba(193,18,31,.6);opacity:0;visibility:hidden;transform:translate(-50%,-46%) scale(.96);transition:opacity .22s,transform .22s,visibility 0s .22s}
+#v5k.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .22s,transform .22s}
+#v5k h4{margin:0 0 10px;font:700 16px Oswald,sans-serif;letter-spacing:.18em;color:var(--v5r)}
+#v5k dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0}
+#v5k dt{font:700 12px Oswald,sans-serif;padding:2px 8px;border:1px solid #5a1118;background:#1a1318;color:#fff;text-align:center}
+#v5k dd{margin:0;font-size:14px}#v5k p{margin:12px 0 0;font-size:12px;color:#a79fae}
+
+@media(prefers-reduced-motion:reduce){#v5l,#v5l.low::after{animation:none}.toast{animation:none!important}#md:not([hidden]),#md:not([hidden]) .mb{animation:none!important}}
+
+/* ---- fundo do jogo visível (v5.1): painéis mais translúcidos, cartões continuam sólidos ---- */
+html::before{background:linear-gradient(rgba(5,3,6,.32),rgba(5,3,6,.62)),var(--bgi,none) center/cover no-repeat!important}
+html:root:root main{background-color:rgba(9,7,11,.5)!important;backdrop-filter:blur(1.5px)!important}
+html:root:root nav{background-color:rgba(8,6,10,.78)!important}
+html:root:root .top{background-color:rgba(8,6,10,.8)!important}
+html:root:root #gate{background:rgba(9,8,11,.5)}
+@media(pointer:coarse),(max-width:760px){html:root:root main{backdrop-filter:none!important}}
+
+/* ---- imagem em tela cheia (v5.2): Modo Narrador e susto com imagem ---- */
+#nar.cine:has(img){justify-content:flex-end;padding:0 8vw 12vh}
+#nar.cine:has(img)::before{display:none}
+#nar.cine:has(img)::after{height:45vh;background:linear-gradient(transparent,rgba(0,0,0,.88));box-shadow:none;z-index:1}
+#nar.cine:has(img) img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;box-shadow:none;z-index:0;animation:v5np .45s cubic-bezier(.1,.9,.2,1),kb 20s ease-out .45s forwards}
+#nar.cine:has(img) .tw{position:relative;z-index:3;text-shadow:0 2px 12px #000,0 0 4px #000}
+@keyframes v5np{from{transform:scale(1.35);filter:brightness(2)}}
+#v5s{position:fixed;inset:0;z-index:99;background:#000;pointer-events:none}
+#v5s img{width:100%;height:100%;object-fit:cover;display:block}
+#v5s.go{animation:v5sc 1.9s linear forwards}
+#v5s.go img{animation:v5pn .5s cubic-bezier(.1,.9,.2,1),v5j .08s steps(2) .5s 14}
+@keyframes v5sc{0%{opacity:0}2%{opacity:1}82%{opacity:1}100%{opacity:0}}
+@keyframes v5pn{from{transform:scale(1.5);filter:brightness(2.4) contrast(1.4)}}
+@keyframes v5j{0%{transform:translate(0,0) scale(1.02)}50%{transform:translate(-6px,4px) scale(1.04)}100%{transform:translate(5px,-4px) scale(1.02)}}
+@media(prefers-reduced-motion:reduce){#v5s.go img,#nar.cine:has(img) img{animation:none}}
+
+/* ---- Susto 2.0 (v5.3): silêncio, pulso, imagem suave, pausa do jogador e painel do mestre na borda direita ---- */
+#v5l.scare::after{box-shadow:inset 0 0 170px 34px rgba(225,20,40,.5);animation:v5p 1.3s infinite}
+html.v5-hush #v5l{animation:none;background:rgba(0,0,0,.72)}
+#v5s.go.soft{animation-duration:1.4s}#v5s.go.soft img{animation:none}
+#v5pz{position:fixed;z-index:31;left:var(--hud);bottom:62px;width:38px;height:38px;border-radius:50%;border:1px solid #5a1118;background:#150b0f;color:#c9c1cf;font-size:15px;opacity:.55;cursor:pointer;transition:opacity .2s}
+#v5pz[hidden]{display:none}#v5pz:hover,#v5pz.on{opacity:1}#v5pz.on{background:var(--v5r);color:#fff}
+@media(max-width:760px){#v5pz{left:12px;bottom:calc(var(--dock) + 80px + env(safe-area-inset-bottom))}}
+@media(pointer:coarse) and (min-width:761px){#v5pz{bottom:126px}}
+#v5m{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;display:flex;align-items:center}
+#v5m[hidden]{display:none}
+#v5m .tab{width:34px;height:56px;border:1px solid #5a1118;border-right:0;background:#150b0f;color:var(--v5r);font-size:18px;cursor:pointer}
+#v5m .pn{display:none;width:min(250px,78vw);max-height:84vh;overflow:auto;padding:10px;background:#100c12;border:1px solid #4a0f16;box-shadow:0 0 0 1px #000,-14px 0 40px -10px #000}
+#v5m.on .pn{display:block;animation:v5sl .25s cubic-bezier(.2,.8,.2,1)}@keyframes v5sl{from{opacity:0;transform:translateX(30px)}}
+#v5m h4{margin:0 0 8px;font:700 14px Oswald,sans-serif;letter-spacing:.18em;color:var(--v5r)}
+#v5m .fg,#v5m .sq{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}#v5m .lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 8px}
+#v5m button.fb,#v5m .lv button,#v5m .sq button{min-height:40px;border:1px solid #3a1519;background:#1a1318;color:#eee;font:inherit;font-size:13px;cursor:pointer;position:relative;text-align:left;padding:4px 8px}
+#v5m .lv button{text-align:center}#v5m .lv button.on{border-color:var(--v5r);background:#3a0d12}
+#v5m kbd{position:absolute;right:4px;top:2px;font:700 9px Oswald,sans-serif;color:#8f8696}
+#v5m label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:13px}#v5m label.ck{justify-content:flex-start}
+#v5m label select{background:#1a1318;color:#eee;border:1px solid #3a1519;padding:4px;max-width:130px}
+#v5m .st{margin-top:8px;font-size:12px;color:#bdb5c4;display:grid;gap:3px}
+#v5m.cd .fb,#v5m.cd .sq button{opacity:.35;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#v5m.on .pn{animation:none}}

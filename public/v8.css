@@ -1,0 +1,304 @@
+/* v8.0 · Mesa 3D e modo fácil das regras */
+.m3bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.m3d{position:relative;width:100%;aspect-ratio:900/560;max-height:78vh;background:#05060a;border:1px solid var(--bd,#3a1a1f);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.m3c{display:block;width:100%;height:100%;touch-action:none;outline:0}
+.m3h{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;z-index:2}
+.m3h .m3b{pointer-events:auto;background:rgba(10,8,12,.72);backdrop-filter:blur(4px);padding:6px 10px;font-size:13px}
+.m3h .m3b.on{border-color:#ff4655;color:#ff4655}
+.m3t{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 10px;font-size:12px;color:#ddd;background:rgba(8,6,10,.7);pointer-events:none;animation:m3f 9s forwards}
+@keyframes m3f{0%,80%{opacity:1}100%{opacity:0}}
+.m3d.m3f{position:fixed;inset:0;z-index:60;max-height:none;aspect-ratio:auto;border:0}
+body.m3lock{overflow:hidden}
+.m3on>.row{display:none}
+.gz .gzv{gap:4px}.gz .gzc{padding:3px 8px;font-size:12px;font-family:ui-monospace,monospace}.gz .gzo{color:#ff4655;margin-left:6px}
+@media(prefers-reduced-motion:reduce){.m3t{animation:none;opacity:.9}}
+
+/* ============================================================================
+   v8.1 · BLOCO 1 · DOSSIÊ: MODAIS, FICHAS, MAPA
+   ============================================================================ */
+
+/* ---- janelas e fichas: pergaminho escuro manchado, bordas queimadas, carimbo ---- */
+.mb{
+  position:relative;
+  background-image:linear-gradient(180deg,rgba(193,18,31,.10),transparent 120px),linear-gradient(rgba(19,14,16,.44),rgba(11,8,10,.70)),var(--papel);
+  background-size:auto,auto,420px 420px;background-repeat:no-repeat,no-repeat,repeat;
+  box-shadow:inset 0 0 78px rgba(46,22,8,.6),inset 0 0 0 1px rgba(255,226,180,.05),0 30px 70px -20px #000;
+}
+#md .mb.fcw{
+  background-image:linear-gradient(180deg,rgba(193,18,31,.08),transparent 110px),linear-gradient(rgba(18,14,16,.5),rgba(12,9,11,.72)),var(--papel)!important;
+  background-size:auto,auto,440px 440px!important;background-repeat:no-repeat,no-repeat,repeat!important;
+}
+.mb::before{
+  content:'ARQUIVO CONFIDENCIAL';position:absolute;top:10px;right:46px;z-index:0;pointer-events:none;
+  transform:rotate(-5deg);padding:2px 8px;border:2px solid rgba(193,18,31,.34);
+  font:700 10px Oswald,sans-serif;letter-spacing:.3em;color:rgba(193,18,31,.38);
+}
+@media(max-width:560px){.mb::before{display:none}}
+
+/* ---- mapa 3D: moldura de couro e metal + vinheta e grão sobre a cena (HUD continua por cima) ---- */
+.m3d{
+  border:0;
+  box-shadow:inset 0 0 0 2px #050608,inset 0 0 0 4px rgba(214,186,138,.18),0 0 0 1px #2a1c12,0 14px 40px -12px #000;
+}
+.m3d::after{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:var(--grao) 0 0/180px 180px,radial-gradient(ellipse 120% 100% at 50% 46%,transparent 52%,rgba(14,6,2,.4) 76%,rgba(4,2,1,.78) 100%);
+  opacity:.9;
+}
+.m3d.m3f::after{opacity:.75}
+.m3h .m3b{background:var(--fibra),var(--aco);border:1px solid #050608;color:#ddd6c8;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 8px -2px #000}
+.m3h .m3b.on{background:var(--fibra),var(--esmalte);color:#fff;border-color:#3a050a}
+.m3bar .b{min-height:36px}
+
+/* ---- cartões do painel: o surreal.css redefine `main .card` (luz que segue o mouse); aqui a luz fica por cima do papel ---- */
+main .card{
+  background-image:
+    radial-gradient(260px circle at var(--px,50%) var(--py,50%),rgba(255,255,255,0),transparent 65%),
+    linear-gradient(180deg,rgba(21,16,22,.40),rgba(12,9,14,.64)),
+    var(--papel);
+  background-size:auto,auto,360px 360px;background-repeat:no-repeat,no-repeat,repeat;
+}
+main .card:hover{
+  background-image:
+    radial-gradient(260px circle at var(--px,50%) var(--py,50%),rgba(255,236,205,.10),transparent 65%),
+    linear-gradient(180deg,rgba(21,16,22,.40),rgba(12,9,14,.64)),
+    var(--papel);
+}
+
+/* ---- login, aviso de entrada e tutorial: mesma folha de dossiê ---- */
+.gf,#v7e .bx,#v7q{
+  background-image:linear-gradient(rgba(19,14,17,.5),rgba(11,8,10,.76)),var(--papel);
+  background-size:auto,380px 380px;background-repeat:no-repeat,repeat;
+  box-shadow:inset 0 0 60px rgba(46,22,8,.5),0 24px 60px -14px #000;
+}
+
+
+/* ============================================================================
+   v8.1.1 · BLOCO 1 (revisão) · JANELAS DE DOSSIÊ
+   ============================================================================ */
+/* clipe de papel no topo das janelas e das fichas (SVG embutido, sem arquivo extra) */
+.mb::after{content:'';position:absolute;left:calc(50% - 11px);top:-9px;width:22px;height:54px;pointer-events:none;z-index:2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 54' fill='none' stroke='%23b8b3a8' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 40V10a5 5 0 0 1 10 0v34a8 8 0 0 1-16 0V14' transform='translate(3 2)'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(1px 2px 1px rgba(0,0,0,.7));opacity:.9}
+@media(max-width:560px){.mb::after{display:none}}
+.mb h3,.mb h2{text-shadow:0 1px 0 rgba(0,0,0,.7)}
+/* campos de formulário: linha de tinta sobre o papel */
+.mb .in,.mb input,.mb select,.mb textarea{border-radius:0}
+
+
+/* ============================================================================
+   v8.3 · BLOCO 2 · MAPA ATIVO, HUD RECOLHÍVEL, FERRAMENTAS DO MESTRE
+   ============================================================================ */
+.mnome{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:6px 10px;border-left:3px solid #c1121f;background:linear-gradient(90deg,rgba(193,18,31,.16),transparent)}
+.mnl{font:700 10px Oswald,sans-serif;letter-spacing:.28em;color:#c1121f;white-space:nowrap}
+.mnv{margin:0;font:700 20px Oswald,sans-serif;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mni{flex:1;min-width:0;font:700 18px Oswald,sans-serif;letter-spacing:.04em;background:transparent;border:0;border-bottom:1px dashed rgba(214,186,138,.35);padding:2px 4px}
+.mni:focus{outline:0;border-bottom-color:#c1121f}
+/* HUD 3D: botão no canto; o painel só ocupa espaço quando aberto */
+.m3hw{position:absolute;top:8px;right:8px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+.m3hw>*{pointer-events:auto}
+.m3hw .m3h{position:static;display:flex;flex-direction:column;align-items:stretch;gap:6px;inset:auto;flex-wrap:nowrap}
+.m3hw .m3h[hidden]{display:none}
+.m3hw>.m3b{min-width:40px;min-height:40px;background:rgba(10,8,12,.78)}
+/* painel do mestre: aba na borda esquerda, abre para dentro sem cobrir o mapa quando fechado */
+.m3p{position:absolute;left:8px;top:8px;z-index:4;display:flex;flex-direction:column;gap:6px;max-width:min(260px,calc(100% - 70px));max-height:calc(100% - 60px)}
+.m3pt{min-height:40px;background:rgba(10,8,12,.78);align-self:flex-start}
+.m3pb{display:flex;flex-direction:column;gap:6px;padding:8px;overflow:auto;background:rgba(10,8,12,.86);backdrop-filter:blur(4px);border:1px solid rgba(214,186,138,.25)}
+.m3pb[hidden]{display:none}
+.m3tl{display:flex;flex-wrap:wrap;gap:4px}.m3tl .b{padding:6px 8px;font-size:12px;min-height:34px}
+.m3pb .in{width:100%;min-height:36px}.m3pb input[type=color]{width:100%;height:34px;padding:0}
+.m3f2{display:none}.m3ph{margin:0;font-size:11px}
+@media(max-aspect-ratio:1/1){
+  .m3d{aspect-ratio:3/4;max-height:72vh}
+  .m3d.m3f{aspect-ratio:auto;max-height:none}
+  .m3p{left:0;right:0;top:auto;bottom:0;max-width:none;max-height:46%}
+  .m3pt{align-self:stretch;border-radius:0}
+  .m3t{bottom:52px}
+}
+/* menu lateral e canal de chat recolhíveis */
+body.navoff nav{display:none}
+.navt{white-space:nowrap}
+#chat #cp{max-height:min(46vh,380px)}
+@media(max-aspect-ratio:1/1){#chat #cp{max-height:38vh}}
+
+
+/* ============================================================================
+   v8.4 · BLOCO 3 · REGRAS POR CLASSE (cartões simples, sem fórmulas)
+   ============================================================================ */
+.cl-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}
+.cl-top .mu{flex:1 1 260px;margin:0}
+.cl-ok{font-size:12px;color:#7fbf8a;opacity:0;transition:opacity .3s}.cl-ok.on{opacity:1}
+.cl-sys{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.cl-sys .cl-f{flex:1 1 200px}
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.cl-card{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid rgba(214,186,138,.22);border-top:3px solid #c1121f;background:linear-gradient(180deg,rgba(21,16,22,.5),rgba(12,9,14,.7));box-shadow:0 10px 24px -14px #000}
+.cl-h{display:flex;gap:8px;align-items:center}
+.cl-n{flex:1;min-width:0;font:700 18px Oswald,sans-serif;letter-spacing:.04em;background:transparent;border:0;border-bottom:1px dashed rgba(214,186,138,.35);padding:2px 4px}
+.cl-n:focus{outline:0;border-bottom-color:#c1121f}
+.cl-s{display:flex;flex-direction:column;gap:6px;padding:8px;border-left:3px solid var(--c,#c1121f);background:rgba(0,0,0,.22)}
+.cl-s>b{font:700 12px Oswald,sans-serif;letter-spacing:.2em;color:var(--c,#c1121f)}
+.cl-r{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.cl-f{display:flex;flex-direction:column;gap:2px;flex:1 1 90px;font-size:12px}.cl-f .in{width:100%;min-height:38px}
+.cl-ck{display:flex;align-items:center;gap:8px;min-height:38px;font-size:13px;cursor:pointer}.cl-ck input{width:20px;height:20px;accent-color:#c1121f}
+.cl-pv{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.cl-pv span{padding:3px 8px;background:rgba(255,255,255,.06);border:1px solid rgba(214,186,138,.15)}
+.cl-new{display:flex;align-items:center;justify-content:center;min-height:120px;border:2px dashed rgba(214,186,138,.3);background:transparent;color:#d6ba8a;font:700 16px Oswald,sans-serif;letter-spacing:.1em;cursor:pointer}
+.cl-new:hover{border-color:#c1121f;color:#fff}
+.cl-bt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+@media(max-width:560px){.cl-grid{grid-template-columns:1fr}}
+
+
+/* ============================================================================
+   v8.5 · BLOCO 4A · ASSISTENTE EM ABAS (DOSSIÊ), GALERIA, ELEMENTOS
+   ============================================================================ */
+#md .mb.wzw{width:min(760px,96vw);max-width:96vw}
+.wz{display:flex;flex-direction:column;gap:12px}
+.wz-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid rgba(214,186,138,.25);padding-bottom:8px}
+.wz-top small{font:700 10px Oswald,sans-serif;letter-spacing:.28em;color:#c1121f}.wz-top h2{margin:2px 0 0}
+.wz-stamp{font:700 12px Oswald,sans-serif;letter-spacing:.2em;color:#c1121f;border:2px solid #c1121f;padding:2px 8px;transform:rotate(-4deg);opacity:.85;white-space:nowrap}
+.wz-prev{display:flex;gap:12px;align-items:center;padding:8px;background:rgba(0,0,0,.25);border:1px solid rgba(214,186,138,.18);border-left:3px solid #c1121f}
+.wz-pc{position:relative;flex:0 0 64px;height:64px;display:flex;align-items:center;justify-content:center;background:#0b090c;border:1px solid rgba(214,186,138,.3);overflow:hidden}
+.wz-pc img{width:100%;height:100%;object-fit:cover}.wz-pc i{font-size:30px;opacity:.4;font-style:normal}
+.wz-pc em{position:absolute;right:2px;bottom:2px;font:700 10px sans-serif;background:#c1121f;color:#fff;padding:0 4px;font-style:normal}
+.wz-pt{display:flex;flex-direction:column;gap:2px;min-width:0}.wz-pt b{font:700 18px Oswald,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wz-pt small{opacity:.7}.wz-chips{display:flex;flex-wrap:wrap;gap:4px;font-size:12px;opacity:.9}.wz-chips span{padding:1px 6px;background:rgba(255,255,255,.07)}
+.wz-steps{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.wz-s{display:flex;align-items:center;gap:6px;flex:1 0 auto;min-height:40px;padding:6px 12px;background:rgba(0,0,0,.3);border:1px solid rgba(214,186,138,.2);border-bottom:3px solid transparent;color:inherit;cursor:pointer;font:600 13px Oswald,sans-serif;letter-spacing:.05em;text-align:left}
+.wz-s i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;font-style:normal;font-size:12px}
+.wz-s.ok i{background:#2d6a3a;border-color:#2d6a3a;color:#fff}
+.wz-s.on{border-bottom-color:#c1121f;background:rgba(193,18,31,.18)}.wz-s.on i{background:#c1121f;border-color:#c1121f;color:#fff}
+.wz-pane{display:flex;flex-direction:column;gap:10px;min-height:160px}.wz-pane[hidden]{display:none}
+.wz-nav{position:sticky;bottom:0;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:8px 0;background:linear-gradient(180deg,transparent,var(--sf,#120d12) 30%)}
+.wz-nav .b,.wz-nav button{min-height:42px}.wz-nav button[hidden]{display:none}
+@media(max-width:560px){.wz-s span{display:none}.wz-s.on span{display:inline}.wz-nav button{flex:1}}
+/* galeria */
+.gal{display:flex;flex-direction:column;gap:8px}.gal-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.gal-t{position:relative;aspect-ratio:1;background:#0b090c;border:1px solid rgba(214,186,138,.25);overflow:hidden}.gal-t.cap{border-color:#c1121f;box-shadow:0 0 0 1px #c1121f}
+.gal-t img{width:100%;height:100%;object-fit:cover}.gal-c{position:absolute;left:0;top:0;background:#c1121f;color:#fff;font:700 10px Oswald,sans-serif;letter-spacing:.15em;padding:1px 6px}
+.gal-a{position:absolute;inset:auto 0 0 0;display:flex;justify-content:center;gap:2px;padding:2px;background:rgba(0,0,0,.72)}
+.gal-x{min-width:28px;min-height:28px;padding:0 4px;font-size:12px}
+/* carrossel */
+.car{position:relative;width:100%;overflow:hidden;touch-action:pan-y;background:#0b090c}.car img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;max-height:260px}
+.car-b{position:absolute;top:50%;transform:translateY(-50%);min-width:34px;min-height:44px;background:rgba(0,0,0,.6);border:0;color:#fff;font-size:22px;cursor:pointer}.car-p{left:0}.car-x{right:0}
+.car-n{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.7);color:#fff;font:600 11px sans-serif;padding:1px 6px}
+.fim .car{width:100%;height:100%}.fim .car img{aspect-ratio:auto;max-height:none}
+/* elementos */
+.el-l{display:flex;flex-direction:column;gap:6px;margin:8px 0}.el-r{display:flex;align-items:center;gap:8px}.el-r .el-n{flex:1;min-width:0}
+.el-r input[type=color]{flex:0 0 40px;width:40px;height:36px;padding:0;border:1px solid rgba(214,186,138,.3);background:none}
+.el-d{flex:0 0 14px;height:14px;border-radius:50%;display:inline-block;font-style:normal}.el-add{margin-top:6px}
+.card.elc{border-top:3px solid var(--elc)}
+
+
+/* ============================================================================
+   v8.6 · BLOCO 4B · DADOS 3D (tela) e TRILHA SONORA AMBIENTE
+   ============================================================================ */
+#d3c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;display:none}
+#d3o{position:fixed;inset:0;z-index:51;pointer-events:none;opacity:0;transition:opacity .35s}
+#d3o.on{opacity:1}
+.d3bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 58%,rgba(0,0,0,0) 0,rgba(0,0,0,.34) 55%,rgba(0,0,0,.72) 100%)}
+#d3o:has(.fumble) .d3bg{background:radial-gradient(ellipse at 50% 58%,rgba(60,0,8,.05) 0,rgba(70,0,10,.4) 55%,rgba(40,0,6,.82) 100%)}
+.d3r{position:absolute;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;max-width:92vw;text-shadow:0 2px 12px #000}
+.d3r small{font:600 13px Oswald,sans-serif;letter-spacing:.2em;opacity:.9;text-transform:uppercase}
+.d3r b{font:700 64px/1 Oswald,sans-serif;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.d3r b.on{opacity:1;transform:scale(1)}
+.d3r span{font:600 15px sans-serif;opacity:0;transition:opacity .3s}.d3r span.on{opacity:.85}
+.d3r em{font:700 26px Oswald,sans-serif;letter-spacing:.3em;opacity:0;font-style:normal;transition:opacity .3s}.d3r em.on{opacity:1}
+.d3r.crit b{color:#ffd24a;text-shadow:0 0 24px #ffb000,0 0 64px #ff8a00;animation:d3p 1s ease-out}.d3r.crit em{color:#ffd24a}
+.d3r.fumble b{color:#ff2a3a;text-shadow:0 0 24px #a00018,0 0 50px #600010;animation:d3s .55s}.d3r.fumble em{color:#ff4455}
+@keyframes d3p{0%{filter:brightness(3)}60%{filter:brightness(1.6)}100%{filter:none}}
+@keyframes d3s{0%,100%{translate:0}20%{translate:-8px 3px}40%{translate:7px -3px}60%{translate:-5px 2px}80%{translate:4px}}
+html.v7-calm .d3r b,html.v7-calm .d3r.crit b,html.v7-calm .d3r.fumble b{animation:none}
+@media(prefers-reduced-motion:reduce){.d3r b,.d3r.crit b,.d3r.fumble b{animation:none;transition:none}}
+@media(max-width:560px){.d3r b{font-size:52px}.d3r{top:calc(52px + env(safe-area-inset-top))}}
+
+/* trilha sonora: botões na barra superior */
+.mus{position:relative;display:inline-flex;align-items:center;gap:2px;margin-left:6px;flex:0 0 auto}
+.mus-b{min-width:40px;min-height:40px;padding:0 8px;font-size:16px}.mus-c{min-width:28px;padding:0 4px;font-size:12px}
+.mus-b.off{opacity:.75}.mus-b[aria-pressed=false]{color:#ffb4bc}
+.mus-p{position:absolute;right:0;top:calc(100% + 6px);z-index:70;display:flex;flex-direction:column;gap:8px;width:min(260px,86vw);padding:12px;background:rgba(10,8,12,.96);border:1px solid rgba(214,186,138,.3);border-top:3px solid #c1121f;box-shadow:0 14px 34px -10px #000}
+.mus-p[hidden]{display:none}.mus-r{display:flex;align-items:center;gap:10px}.mus-r input{flex:1;min-width:0;accent-color:#c1121f}
+@media(max-width:560px){.mus-p{position:fixed;left:8px;right:8px;top:auto;width:auto;bottom:calc(8px + env(safe-area-inset-bottom))}}
+
+
+/* ============================================================================
+   v8.7 · DESEMPENHO e login
+   Causas da lentidão: desfoque de fundo (backdrop-filter) sobre camadas animadas, gradientes de tela cheia repintados a cada
+   movimento do mouse, mistura "screen" em tela cheia e círculos gigantes girando. Visual mantido com camadas estáticas e baratas.
+   ============================================================================ */
+html:root:root main,html:root:root nav,html:root:root .top,html:root:root #md,.m3h .m3b,.m3pb,.mus-p,.m3hw>.m3b{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root:root main{background-color:rgba(9,7,11,.78)!important}
+html:root:root nav,html:root:root .top{background-color:rgba(8,6,10,.82)!important}
+html:root:root #md{background:rgba(4,3,6,.93)!important}
+html:root:root::after{background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.5))!important}
+html:root:root #v5l{background:radial-gradient(ellipse 125% 100% at 50% 40%,transparent 48%,rgba(0,0,0,.26) 100%)!important}
+#fx{mix-blend-mode:normal}
+h2[data-t]::before,h2[data-t]::after{mix-blend-mode:normal}
+#cir,.gc,main::after{animation:none!important}
+body:has(.m3on) #fx,body:has(.m3on) #cir{display:none}
+/* login: ver a senha */
+.pw{position:relative;display:flex;align-items:center}.pw .in{width:100%;padding-right:48px}
+.pwb{position:absolute;right:2px;top:50%;transform:translateY(-50%);min-width:44px;min-height:40px;padding:0;background:none;border:0;color:inherit;cursor:pointer;font-size:19px;line-height:1;opacity:.85}
+.pwb:hover,.pwb:focus-visible{opacity:1}.pwb[aria-pressed=true]{color:#ffb4bc}
+
+
+/* ============================================================================
+   v8.8 · ASSISTENTE DESLIZANTE (celular) e ANEXOS
+   ============================================================================ */
+.wz-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.wz-track::-webkit-scrollbar{display:none}
+.wz-pane,.wz-pane[hidden]{display:flex;flex:0 0 100%;min-width:0;box-sizing:border-box;padding:2px 3px 8px;scroll-snap-align:start;scroll-snap-stop:always;min-height:180px;max-height:calc(100vh - 330px);max-height:calc(100dvh - 330px);max-height:calc(100dvh - 330px);overflow-y:auto;overscroll-behavior:contain}
+.wz-dots{display:none;justify-content:center;gap:14px;padding:4px 0}
+.wz-dt{position:relative;width:12px;height:12px;min-width:0;min-height:0;padding:0;border-radius:50%;border:1px solid #c1121f;background:transparent;cursor:pointer}
+.wz-dt::after{content:"";position:absolute;inset:-12px}.wz-dt.on{background:#c1121f;transform:scale(1.25)}
+.wz-lab{display:none;text-align:center;font:600 13px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.wz-hint{display:none;text-align:center;font-size:12px;opacity:.7;animation:wzh 6s forwards}
+@keyframes wzh{0%,65%{opacity:.7;max-height:24px}100%{opacity:0;max-height:0;overflow:hidden;margin:0}}
+@media(pointer:coarse){.wz-hint{display:block}}
+@media(max-width:760px){
+  .wz-steps{display:none}.wz-dots{display:flex}.wz-lab{display:block}
+  #md .mb.wzw{width:100vw;max-width:100vw;box-sizing:border-box}
+  .wz-top h2{font-size:18px}.wz-stamp{display:none}.wz-pc{flex-basis:48px;height:48px}.wz-pt b{font-size:16px}.wz-chips{display:none}
+  .wz-pane,.wz-pane[hidden]{max-height:calc(100vh - 290px);max-height:calc(100dvh - 290px);max-height:calc(100dvh - 290px)}
+  .wz-nav .b,.wz-nav button{flex:1;min-height:46px}
+  .gal-g{grid-template-columns:repeat(3,1fr)}
+}
+/* anexos: três botões grandes */
+.anx{display:flex;flex-direction:column;gap:8px}.anx-b{display:flex;flex-wrap:wrap;gap:6px}.anx-b .b,.anx-b button{flex:1 1 90px;min-height:44px}
+.anx-l .row{align-items:center}.anx-s{min-height:1em}
+
+
+/* ============================================================================
+   v8.9 · ROBUSTEZ: aviso de conexão e rascunho
+   ============================================================================ */
+.net{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:min(94vw,560px);padding:10px 14px;background:rgba(44,8,12,.97);border:1px solid #c1121f;border-left:4px solid #c1121f;color:#fff;font-size:13px;box-shadow:0 10px 30px #000}
+.net small{display:block;opacity:.8;margin-top:2px}.net .b,.net button{min-height:38px}
+.wz-draft{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 10px;background:rgba(214,162,58,.12);border:1px solid rgba(214,162,58,.5);font-size:13px}
+.wz-draft span{flex:1 1 200px}.wz-draft .b,.wz-draft button{min-height:38px}
+/* v9.0.1 · imagem ampliada dentro do app */
+#zoomv{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+#zoomv>img{max-width:100%;max-height:calc(100% - 64px);object-fit:contain;background:#000}
+#zoomv .zb{display:flex;gap:10px;align-items:center}
+#zoomv .zb .b{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+#zoomv.zpv{justify-content:flex-start}
+#zoomv .zpf{flex:1;width:100%;max-width:1100px;min-height:0;border:0;background:#fff}
+#zoomv>p{max-width:420px;text-align:center;margin:auto 0 0}
+
+/* v9.0.2 · MESA LIMPA: sem grão, vinheta, riscos de película, poeira nem brilho por cima do mapa */
+.m3d::after{display:none!important}
+html.mesa-limpa body::before,html.mesa-limpa body::after,html.mesa-limpa::after,html.mesa-limpa #cir,html.mesa-limpa #fx,html.mesa-limpa #bg,html.mesa-limpa #v5x{display:none!important}
+html.mesa-limpa #v5l:not(.low):not(.scare):not(.hurt){display:none!important}
+/* v9.0.2 · o dado 3D passa por cima do mapa em tela cheia (antes ficava atrás dele) */
+body.m3lock #d3c{z-index:61}
+body.m3lock #d3o{z-index:62}
+
+/* v9.2 · DESEMPENHO. O círculo ritual de 1500 px (opacidade 5%) e os olhos usavam mix-blend-mode:screen: isso obriga o navegador a
+   recompor a tela inteira a cada quadro (medido: 56% de CPU com o app parado -> ~7%). Com mistura normal o visual é praticamente igual. */
+#cir,.sx-eye{mix-blend-mode:normal!important}
+#cir{will-change:transform}
+/* modo leve: sem as camadas decorativas de tela cheia (ficam só vazias, mas ainda custam pintura) */
+html.v7-lite #bg,html.v7-lite #fx,html.v7-lite #cir{display:none!important}
+
+/* v9.2 · RESPONSIVO: as animações de entrada dos cartões (skew/translate) estendiam a área rolável por ~1 s a cada troca de tela: no desktop
+   aparecia uma barra de rolagem horizontal e no celular a página "balançava" e fazia zoom-out. Agora o conteúdo é recortado na horizontal. */
+@supports (overflow:clip){main{overflow-x:clip}}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+@media(pointer:coarse){.b{min-width:40px}input.cl-n{min-height:38px}}

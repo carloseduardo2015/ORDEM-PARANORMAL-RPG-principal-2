@@ -1,0 +1,59 @@
+/* v9.0 · Acessibilidade (carrega depois de v8.css; par do acess.js).
+   Classes no <html>: a11y-big (115%), a11y-xl (130%), a11y-hc (alto contraste), a11y-calm (sem animações). */
+
+/* Texto só para leitores de tela */
+.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+
+/* Pular para o conteúdo: só aparece com o foco do teclado */
+.skip{position:fixed;left:12px;top:-80px;z-index:10000;padding:10px 16px;background:#ffd400;color:#000;font:700 14px/1.2 system-ui,sans-serif;border:2px solid #000;border-radius:3px;text-decoration:none;transition:top .12s}
+.skip:focus,.skip:focus-visible{top:calc(12px + env(safe-area-inset-top,0px));outline:3px solid #000;outline-offset:2px}
+main:focus{outline:none}
+main:focus-visible{outline:2px dashed #ffd400;outline-offset:-4px}
+
+/* Foco sempre visível, também em itens que viraram botões */
+[role=button]:focus-visible,summary:focus-visible,.nb:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #ffd400!important;outline-offset:2px!important;box-shadow:0 0 0 5px rgba(0,0,0,.65)!important}
+[role=button]{cursor:pointer}
+#md:focus,#gal:focus,#gate:focus{outline:none}
+
+/* Tamanho do texto e da interface */
+html.a11y-big body{zoom:1.15}
+html.a11y-xl body{zoom:1.3}
+html.a11y-big input,html.a11y-big select,html.a11y-big textarea,html.a11y-xl input,html.a11y-xl select,html.a11y-xl textarea{font-size:max(16px,1em)}
+
+/* Alto contraste */
+html.a11y-hc{--bg:#000;--sf:#0a0a0a;--tx:#fff;--mu:#e6e6e6;--bd:#fff;--ac:#ffd400;--sg:#ff6b6b;color-scheme:dark}
+html.a11y-hc body{background:#000!important;color:#fff!important}
+html.a11y-hc body::before,html.a11y-hc body::after,html.a11y-hc #cir,html.a11y-hc #tear{display:none!important}
+html.a11y-hc main,html.a11y-hc nav,html.a11y-hc .top,html.a11y-hc #md,html.a11y-hc #md .mb,html.a11y-hc #gal .mb{background:#000!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff!important}
+html.a11y-hc main,html.a11y-hc nav,html.a11y-hc .top,html.a11y-hc #md .mb,html.a11y-hc .card,html.a11y-hc details{border:1px solid #fff!important}
+html.a11y-hc .mu,html.a11y-hc small,html.a11y-hc .nb small,html.a11y-hc label span{color:#e6e6e6!important;opacity:1!important}
+html.a11y-hc .b,html.a11y-hc .in,html.a11y-hc select,html.a11y-hc input,html.a11y-hc textarea{background:#000!important;color:#fff!important;border:2px solid #fff!important}
+html.a11y-hc .b.on,html.a11y-hc .nb.on,html.a11y-hc .seg button.on{background:#ffd400!important;color:#000!important;border-color:#ffd400!important}
+html.a11y-hc .nb{color:#fff!important}
+html.a11y-hc a{color:#7fd1ff!important;text-decoration:underline!important}
+html.a11y-hc .er{color:#ff9a9a!important;font-weight:700}
+html.a11y-hc .toast{background:#ffd400!important;color:#000!important;border:2px solid #000}
+html.a11y-hc img,html.a11y-hc video{filter:none!important}
+
+/* Reduzir animações e efeitos (preferência do app ou do sistema) */
+html.a11y-calm *,html.a11y-calm *::before,html.a11y-calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-calm #fx,html.a11y-calm #cir,html.a11y-calm #tear,html.a11y-calm #v5l,html.a11y-calm #v5s{display:none!important}
+html.a11y-calm body::after{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+/* Mapa sem mouse */
+.kb{margin:10px 0;border:1px solid var(--bd,#555);border-radius:3px;background:rgba(0,0,0,.35)}
+.kb>summary{cursor:pointer;padding:12px 14px;font-weight:700;min-height:44px;box-sizing:border-box}
+.kb-b{padding:4px 14px 14px;display:grid;gap:10px}
+.kb-b .row{display:flex;flex-wrap:wrap;gap:8px}
+.kb-b .row>select{flex:1 1 160px;min-height:44px}
+.kb-pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:6px;justify-content:start}
+.kb-btn{min-width:56px;min-height:56px;font-size:24px;line-height:1;cursor:pointer}
+.kb-u{grid-area:1/2}.kb-l{grid-area:2/1}.kb-d{grid-area:2/2}.kb-r{grid-area:2/3}
+.kb-o{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.kb>.kb-b>.b{min-height:44px;justify-self:start}
+
+/* Alvos de toque maiores nos botões de ícone */
+@media (pointer:coarse){button.pwb,.navt,#dtx{min-width:44px;min-height:44px}}
